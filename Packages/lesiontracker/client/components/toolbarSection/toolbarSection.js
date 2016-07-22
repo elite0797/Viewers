@@ -22,7 +22,7 @@ Template.toolbarSection.helpers({
             value: instance.data.state,
             options: [{
                 value: 'studies',
-                svgLink: '/packages/lesiontracker/assets/icons.svg#icon-studies',
+                svgLink: '/packages/viewerbase/assets/icons.svg#icon-studies',
                 svgWidth: 15,
                 svgHeight: 13,
                 bottomLabel: 'Studies'
@@ -38,13 +38,13 @@ Template.toolbarSection.helpers({
             value: instance.data.state,
             options: [{
                 value: 'lesions',
-                svgLink: '/packages/lesiontracker/assets/icons.svg#icon-measurements-lesions',
+                svgLink: '/packages/viewerbase/assets/icons.svg#icon-measurements-lesions',
                 svgWidth: 18,
                 svgHeight: 10,
                 bottomLabel: 'Lesions'
             }, {
                 value: 'additional',
-                svgLink: '/packages/lesiontracker/assets/icons.svg#icon-measurements-additional',
+                svgLink: '/packages/viewerbase/assets/icons.svg#icon-measurements-additional',
                 svgWidth: 14,
                 svgHeight: 13,
                 bottomLabel: 'Additional'
@@ -58,49 +58,49 @@ Template.toolbarSection.helpers({
             id: 'zoom',
             title: 'Zoom',
             classes: 'imageViewerTool',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-zoom'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-zoom'
         });
 
         buttonData.push({
             id: 'wwwc',
             title: 'Levels',
             classes: 'imageViewerTool',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-levels'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-levels'
         });
 
         buttonData.push({
             id: 'pan',
             title: 'Pan',
             classes: 'imageViewerTool',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-pan'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-pan'
         });
 
         buttonData.push({
             id: 'link',
             title: 'Link',
             classes: 'imageViewerCommand toolbarSectionButton',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-link'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-link'
         });
 
         buttonData.push({
             id: 'bidirectional',
             title: 'Target',
             classes: 'imageViewerTool rm-l-3',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-measure-target'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-measure-target'
         });
 
         buttonData.push({
             id: 'nonTarget',
             title: 'Non-Target',
             classes: 'imageViewerTool toolbarSectionButton',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-measure-non-target'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-measure-non-target'
         });
 
         buttonData.push({
             id: 'length',
             title: 'Temp',
             classes: 'imageViewerTool toolbarSectionButton',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-measure-temp'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-measure-temp'
         });
 
         return buttonData;
@@ -114,21 +114,21 @@ Template.toolbarSection.helpers({
             id: 'crTool',
             title: 'CR Tool',
             classes: 'imageViewerTool toolbarSectionButton',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-measure-temp'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-measure-temp'
         });
 
         buttonData.push({
             id: 'unTool',
             title: 'UN Tool',
             classes: 'imageViewerTool toolbarSectionButton',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-measure-temp'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-measure-temp'
         });
         
         buttonData.push({
             id: 'exTool',
             title: 'EX Tool',
             classes: 'imageViewerTool toolbarSectionButton',
-            svgLink: '/packages/lesiontracker/assets/icons.svg#icon-tools-measure-temp'
+            svgLink: '/packages/viewerbase/assets/icons.svg#icon-tools-measure-temp'
         });
 
         return buttonData;   
@@ -140,23 +140,11 @@ Template.toolbarSection.events({
     'click #toggleHUD'(event, instance) {
         const state = Session.get('lesionTableHudOpen');
         Session.set('lesionTableHudOpen', !state);
-    },
-    'click #moreTools'(event, instance) {
-        const $target = $(event.currentTarget);
-        const isActive = $target.hasClass('active');
-        $target.toggleClass('active', !isActive);
-        $target.closest('.toolbarSection').toggleClass('expanded', !isActive);
     }
 });
 
 Template.toolbarSection.onRendered(function() {
     const instance = Template.instance();
-    const tooltipButtons = instance.$('[data-toggle="tooltip"]');
-    tooltipButtons.tooltip(OHIF.viewer.tooltipConfig);
-
-    // Enable tooltips for the layout button
-    const extraTooltipButtons = instance.$('[rel="tooltip"]');
-    extraTooltipButtons.tooltip(OHIF.viewer.tooltipConfig);
 
     // Set disabled/enabled tool buttons that are set in toolManager
     const states = toolManager.getToolDefaultStates();
