@@ -1,7 +1,12 @@
 <template name="toolbarSectionButton">
-    <div id="{{this.id}}" class="toolbarSectionButton rp-x-1 {{this.classes}} {{activeClass}}" title="{{this.title}}">
+    {{ #if this.buttonTemplateName }}
+    {{> UI.dynamic template=this.buttonTemplateName data=this }}
+    {{ else }}
+    <div id="{{this.id}}"
+         class="toolbarSectionButton rp-x-1 {{this.classes}} {{activeClass}}"
+         title="{{this.title}}">
         <div class="svgContainer">
-            {{ #if this.svgLink }} 
+            {{ #if this.svgLink }}
             <svg>
                 <use xlink:href={{this.svgLink}}></use>
             </svg>
@@ -13,4 +18,5 @@
             {{this.title}}
         </div>
     </div>
+    {{ /if }}
 </template>
