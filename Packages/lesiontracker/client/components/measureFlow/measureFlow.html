@@ -1,0 +1,12 @@
+<template name="measureFlow">
+    <div class="measure-flow">
+        <button>Add label</button>
+        {{>selectTree
+            key='label'
+            items=instance.items
+            label='Assign label'
+            searchPlaceholder='Search labels'
+            storageKey='measureLabelCommon'
+        }}
+    </div>
+</template>
