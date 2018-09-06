@@ -3,7 +3,7 @@ import { MeasurementSchemaTypes } from 'meteor/ohif:measurements/both/schema/mea
 
 const CornerstoneHandleSchema = MeasurementSchemaTypes.CornerstoneHandleSchema;
 
-const LengthHandlesSchema = new SimpleSchema({
+const handlesSchema = new SimpleSchema({
     start: {
         type: CornerstoneHandleSchema,
         label: 'Start'
@@ -18,9 +18,9 @@ const LengthHandlesSchema = new SimpleSchema({
     }
 });
 
-const LengthSchema = new SimpleSchema([MeasurementSchemaTypes.CornerstoneToolMeasurement, {
+const toolSchema = new SimpleSchema([MeasurementSchemaTypes.CornerstoneToolMeasurement, {
     handles: {
-        type: LengthHandlesSchema,
+        type: handlesSchema,
         label: 'Handles'
     },
     measurementNumber: {
@@ -58,12 +58,12 @@ const displayFunction = data => {
     return lengthValue;
 };
 
-export const length = {
+export default {
     id: 'length',
     name: 'Length',
     toolGroup: 'allTools',
     cornerstoneToolType: 'length',
-    schema: LengthSchema,
+    schema: toolSchema,
     options: {
         measurementTable: {
             displayFunction
