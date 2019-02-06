@@ -10,36 +10,28 @@ import pkg from './package.json'
 // Deal with https://github.com/rollup/rollup-plugin-commonjs/issues/297
 import builtins from 'rollup-plugin-node-builtins';
 
+const globals = {
+  'react': 'React',
+  'react-dom': 'ReactDOM'
+};
+
 export default {
-  external: ['react', 'react-dom'],
   input: 'src/index_publish.js',
   output: [
     {
-        file: pkg.main,
-        format: 'cjs',
-        exports: 'named',
-        sourcemap: true
-    },
-    {
-      file: pkg.browser,
+      file: pkg.main,
       format: 'umd',
       sourcemap: true,
       exports: 'named',
       name: 'OHIFStandaloneViewer',
-      globals: {
-        'react': 'React',
-        'react-dom': 'ReactDOM',
-        'cornerstone-core': 'cornerstone',
-        'cornerstone-tools': 'cornerstoneTools',
-        'cornerstone-math': 'cornerstoneMath',
-        'dicom-parser': 'dicomParser'
-      },
+      globals
     },
     {
       file: pkg.module,
       format: 'es',
       exports: 'named',
       sourcemap: true,
+      globals
     }
   ],
   plugins: [
@@ -64,9 +56,13 @@ export default {
             ],
             'node_modules/cornerstoneTools/dist/cornerstoneTools.min.js': [
               'cornerstoneTools'
+            ],
+            'node_modules/dcmjs/build/dcmjs.js': [
+              'data', 'adapters'
             ]
         }
     }),
     builtins(),
-  ]
+  ],
+  external: Object.keys(pkg.peerDependencies || {}),
 }
