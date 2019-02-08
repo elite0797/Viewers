@@ -8060,6 +8060,13 @@ ohif-cornerstone-extension@^0.0.6:
     hammerjs "^2.0.8"
     react-cornerstone-viewport "^0.1.9"
 
+ohif-dicom-html-extension@^0.0.1:
+  version "0.0.1"
+  resolved "https://registry.yarnpkg.com/ohif-dicom-html-extension/-/ohif-dicom-html-extension-0.0.1.tgz#da2015e8f2aa8574efc1931e08d0664cf38c57ca"
+  integrity sha512-n00nf2omQROB/6a+Du/eMEpeR/zpM0Ya1fdXD44jGjX6xwK3ofH+vqnGlPWQLD9S3yjvKcpcgUkwMpnz77xzww==
+  dependencies:
+    "@babel/runtime" "^7.2.0"
+
 ohif-dicom-microscopy-extension@^0.0.5:
   version "0.0.5"
   resolved "https://registry.yarnpkg.com/ohif-dicom-microscopy-extension/-/ohif-dicom-microscopy-extension-0.0.5.tgz#c61ca7ae9bfae25de8c964a436ea95187ec98de8"
