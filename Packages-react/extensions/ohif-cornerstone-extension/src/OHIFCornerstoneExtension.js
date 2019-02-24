@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import OHIFCornerstoneViewport from './OHIFCornerstoneViewport.js';
+import ToolbarModule from './ToolbarModule.js';
 
 /**
  * Pass in 'children' to a React component. The purpose of this is to
@@ -48,6 +49,6 @@ export default class OHIFCornerstoneExtension {
   }
 
   getToolbarModule() {
-    return null;
+    return ToolbarModule;
   }
 }
