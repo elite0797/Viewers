@@ -1,7 +1,7 @@
 describe('OHIF PDF Extension', () => {
   before(() => {
     cy.openStudy('Dummy');
-    cy.expectMinimumThumbnails(1);
+    cy.expectMinimumThumbnails(6);
   });
 
   it('checks if series thumbnails are being displayed', () => {
@@ -19,5 +19,8 @@ describe('OHIF PDF Extension', () => {
     cy.get('.DicomPDFViewport')
       .its('length')
       .should('be.eq', 1);
+
+    cy.screenshot();
+    cy.percySnapshot();
   });
 });
