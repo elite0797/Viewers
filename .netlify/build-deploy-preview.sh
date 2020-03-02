@@ -6,20 +6,23 @@ cd "$(dirname "$0")"
 cd .. # Up to project root
 
 # Helpful to verify which versions we're using
+echo 'My yarn version is... '
+
 yarn -v
 node -v
 
-# Install build deps and all monorepo package dependencies. Yarn Workspaces
-# should also symlink all projects appropriately
-yarn install --no-ignore-optional --pure-lockfile
-
 # Build && Move PWA Output
-yarn run build:ci
-mkdir -p ./.netlify/www/pwa
-mv platform/viewer/dist/* .netlify/www/pwa -v
+# yarn run build:ci
+# mkdir -p ./.netlify/www/pwa
+# mv platform/viewer/dist/* .netlify/www/pwa -v
 
 # Build && Move script output
 # yarn run build:package
+
+# Build && Move Docz Output
+yarn run build:ui:deploy-preview
+mkdir -p ./.netlify/www/ui
+mv platform/ui/.docz/dist/* .netlify/www/ui -v
 
 echo 'Nothing left to see here. Go home, folks.'
 
