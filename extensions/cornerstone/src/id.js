@@ -1,3 +1,5 @@
-const id = 'org.ohif.cornerstone';
+import packageJson from '../package.json';
 
-export default id;
+const id = packageJson.name;
+
+export { id };
